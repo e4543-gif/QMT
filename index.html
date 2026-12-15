@@ -754,7 +754,10 @@ function shoot(){const fromR=Math.random()<.5,a=(fromR?Math.PI*.78:Math.PI*.22)+
   parts.push({k:4,x:fromR?W*(.55+Math.random()*.5):W*(-.05+Math.random()*.5),y:-10+Math.random()*H*.3,vx:Math.cos(a)*v,vy:Math.sin(a)*v,len:70+Math.random()*60,life:0,max:1.3,c:Math.random()<.5?'255,224,138':'116,197,236'})}
 function burst(x,y,n,pow){if(reduce)n=Math.round(n/3);for(let i=0;i<n;i++){const a=Math.random()*6.283,v=(60+Math.random()*240)*pow;
   parts.push({k:1,x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60*pow,ph:Math.random()*6,s:3+Math.random()*7,sp:SPR[(Math.random()*6)|0],life:0,max:.8+Math.random()*1.1,star:Math.random()<.35,c:COLS[(Math.random()*4)|0]})}}
-function confetti(n){if(reduce)n=Math.round(n/3);for(let i=0;i<n;i++)parts.push({k:2,x:Math.random()*W,y:-20-Math.random()*H*.5,vx:(Math.random()-.5)*30,vy:40+Math.random()*60,r:Math.random()*6,vr:(Math.random()-.5)*5,ph:Math.random()*6,s:4+Math.random()*5,c:COLS[i%5],life:0,max:7+Math.random()*3})}
+/* soft golden dust that drifts down the side margins (replaces paper confetti so nothing covers the text or drawings) */
+function confetti(n){if(reduce)n=Math.round(n/3);n=Math.round(n*.6);for(let i=0;i<n;i++){const side=Math.random()<.5,band=W*.17;
+  parts.push({k:2,x:side?Math.random()*band:W-Math.random()*band,y:-10-Math.random()*H*.6,vy:28+Math.random()*34,sw:6+Math.random()*10,ph:Math.random()*6,tw:3+Math.random()*4,
+    s:1.6+Math.random()*2.6,sp:SPR[[1,2,4,1,3][i%5]],star:Math.random()<.25,c:['#FFE08A','#74C5EC','#F2C24A'][i%3],life:0,max:6+Math.random()*4})}}
 function star(x,y,r,rot){cx.save();cx.translate(x,y);cx.rotate(rot);cx.beginPath();for(let i=0;i<4;i++){cx.rotate(Math.PI/2);cx.quadraticCurveTo(r*.12,r*.12,0,r)}cx.fill();cx.restore()}
 let last=performance.now(),nMotes=0,nextShoot=performance.now()+2500;
 function frame(now){
@@ -776,8 +779,9 @@ function frame(now){
       cx.drawImage(SPR[4],p.x-7,p.y-7,14,14);if(Math.random()<.5)parts.push({k:1,x:p.x,y:p.y,vx:(Math.random()-.5)*30,vy:(Math.random()-.5)*30,ph:0,s:1.5+Math.random()*2,sp:SPR[(Math.random()*4)|0],life:0,max:.6,star:false})}
     else if(p.k===1){p.vx*=.96;p.vy=p.vy*.96+150*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.ph+=dt*8;cx.globalAlpha=Math.pow(1-k,1.3);
       if(p.star){cx.fillStyle=p.c;star(p.x,p.y,p.s*1.3,p.ph*.3)}else cx.drawImage(p.sp,p.x-p.s,p.y-p.s,p.s*2,p.s*2)}
-    else{p.ph+=dt*3;p.r+=p.vr*dt;p.x+=(p.vx+Math.sin(p.ph)*25)*dt;p.y+=p.vy*dt;cx.globalAlpha=k>.8?(1-k)*5:1;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(1,.4+.6*Math.abs(Math.sin(p.ph)));cx.fillStyle=p.c;
-      cx.strokeStyle='rgba(226,169,43,.35)';cx.beginPath();cx.ellipse(0,0,p.s,p.s*.6,0,0,6.283);cx.fill();cx.stroke();cx.restore()}
+    else{p.ph+=dt;p.x+=Math.cos(p.ph*1.3)*p.sw*dt;p.y+=p.vy*dt;
+      cx.globalAlpha=Math.min(1,k*6,(1-k)*3)*(.35+.3*Math.abs(Math.sin(p.ph*p.tw)));
+      cx.drawImage(p.sp,p.x-p.s*2,p.y-p.s*2,p.s*4,p.s*4);if(p.star){cx.fillStyle=p.c;star(p.x,p.y,p.s*1.2,p.ph)}}
   }
   cx.globalAlpha=1;requestAnimationFrame(frame);
 }
@@ -815,7 +819,7 @@ function go(n,x,y){
   if(x!=null){ripple(x,y);burst(x,y,60,1.2)}else burst(W/2,H/2,45,1);
   sweep();
   tapSound(n);mood(next);cur=n;
-  setTimeout(()=>{next.classList.add('on');if(next.hasAttribute('data-fin')){confetti(120);[600,1500,2400].forEach((t,i)=>setTimeout(()=>{if(slides[cur]===next){burst(W/2,H*.4,55,1.4);if(i===2)confetti(60)}},t))}else if(!next.hasAttribute('data-gate'))confetti(22)},420);
+  setTimeout(()=>{next.classList.add('on');if(next.hasAttribute('data-fin')){confetti(120);[600,1500,2400].forEach((t,i)=>setTimeout(()=>{if(slides[cur]===next){burst(W*.1,H*(.3+Math.random()*.3),26,.9);burst(W*.9,H*(.3+Math.random()*.3),26,.9);if(i===2)confetti(60)}},t))}else if(!next.hasAttribute('data-gate'))confetti(22)},420);
   bars.forEach((b,i)=>b.classList.toggle('done',i<=n));
   chrome();
   setTimeout(()=>busy=false,950);
