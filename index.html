@@ -256,6 +256,32 @@ body{background:radial-gradient(120% 80% at 50% 0%,#FFF8DD 0%,#EAF7FE 55%,#CFEBF
 .nosub{font-family:Amiri;font-size:1.02em;line-height:1.8;color:var(--inkS);margin-top:.8em;max-width:14em}
 @media (max-height:700px){.cn{font-size:2.6em}.rule p{font-size:2.1em}}
 
+
+/* special rose slide (only for guests with a special phrase) */
+.rose-sl{padding:3.6em 1.4em 3.6em}
+.roses{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.roses svg{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);overflow:visible;
+  transform:scale(0) rotate(var(--r));opacity:0;filter:drop-shadow(0 .15em .3em rgba(120,40,60,.18))}
+.on .roses svg{opacity:1;transform:scale(1) rotate(var(--r));transition:transform 1.3s cubic-bezier(.3,1.5,.5,1) var(--d),opacity .6s ease var(--d);
+  animation:rsw var(--t) ease-in-out calc(var(--d) + 1.3s) infinite alternate}
+@keyframes rsw{from{transform:scale(1) rotate(var(--r))}to{transform:scale(1.07) rotate(calc(var(--r) + 14deg))}}
+.roses svg.fall{top:-10%;margin:0;opacity:1;transform:none;animation:rfall var(--t) linear var(--d) infinite;transition:none}
+@keyframes rfall{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--x),125dvh) rotate(540deg)}}
+.rcard{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:1.3em 1.5em 1.1em;border-radius:1.8em;width:min(100%,17.5em);
+  background:linear-gradient(180deg,rgba(255,255,255,.93),rgba(255,240,244,.9));border:1.5px solid rgba(226,169,43,.6);
+  box-shadow:0 0 0 5px rgba(255,255,255,.6),0 0 0 6px rgba(232,93,130,.25),0 .8em 2em rgba(200,70,110,.22)}
+.rlab{font-size:.62em;font-weight:700;color:#C2456E;display:flex;align-items:center;gap:.6em}
+.rlab::before,.rlab::after{content:"";width:1.8em;height:1px;background:linear-gradient(90deg,transparent,#E85D82,transparent)}
+.rose-sl .guest{font-size:2.5em;line-height:1.5;margin:.05em 0 0;
+  background-image:linear-gradient(110deg,#B8325D 0%,#E85D82 30%,#FFE08A 48%,var(--gold) 55%,#E85D82 75%,#B8325D 100%)}
+.rnum{direction:ltr;font-weight:800;font-size:1em;letter-spacing:.18em;color:var(--skyD);padding:.3em 1em;border-radius:99px;
+  background:rgba(228,245,253,.9);border:1px solid rgba(116,197,236,.6);font-variant-numeric:tabular-nums}
+.rphr{font-family:"Aref Ruqaa";font-weight:700;font-size:2em;line-height:1.6;margin-top:.25em;padding:0 .15em;
+  background:linear-gradient(135deg,#C2456E,#E85D82 40%,var(--goldD));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rjoy{font-family:Amiri;font-weight:700;font-size:1.15em;color:var(--goldD);margin-top:.35em;display:flex;align-items:center;gap:.5em}
+.rjoy::before,.rjoy::after{content:"";width:1.4em;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+@media (max-height:700px){.rose-sl .guest{font-size:2.1em}.rphr{font-size:1.7em}}
+
 /* ---------- Slides ---------- */
 .slide{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
   padding:4.4em 1.9em 4.2em;opacity:0;visibility:hidden;pointer-events:none}
@@ -379,6 +405,11 @@ body{background:radial-gradient(120% 80% at 50% 0%,#FFF8DD 0%,#EAF7FE 55%,#CFEBF
     <path id="hrt" d="M12 21.3l-1.4-1.3C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5z"/>
     <path id="spk" d="M0 -6 C1 -1 1 -1 6 0 C1 1 1 1 0 6 C-1 1 -1 1 -6 0 C-1 -1 -1 -1 0 -6Z"/>
     <g id="cor"><path d="M2 40 C2 18 18 2 40 2" fill="none" stroke="#E2A92B" stroke-width="1.4"/><path d="M8 34 C10 20 20 10 34 8" fill="none" stroke="#74C5EC" stroke-width="1"/><circle cx="6" cy="6" r="3" fill="#F7C948"/><path d="M14 14 l4 -6 l4 6 l-4 6z" fill="none" stroke="#E2A92B" stroke-width="1"/></g>
+    <symbol id="rose" viewBox="-50 -50 100 100"><g id="pet"><path d="M0 -4 C-16 -12 -17 -38 0 -46 C17 -38 16 -12 0 -4Z"/></g>
+      <g fill="var(--c1)"><use href="#pet"/><use href="#pet" transform="rotate(72)"/><use href="#pet" transform="rotate(144)"/><use href="#pet" transform="rotate(216)"/><use href="#pet" transform="rotate(288)"/></g>
+      <g fill="var(--c2)" transform="rotate(36) scale(.66)"><use href="#pet"/><use href="#pet" transform="rotate(72)"/><use href="#pet" transform="rotate(144)"/><use href="#pet" transform="rotate(216)"/><use href="#pet" transform="rotate(288)"/></g>
+      <g fill="var(--c1)" opacity=".85" transform="scale(.36)"><use href="#pet"/><use href="#pet" transform="rotate(72)"/><use href="#pet" transform="rotate(144)"/><use href="#pet" transform="rotate(216)"/><use href="#pet" transform="rotate(288)"/></g>
+      <circle r="7" fill="#F7C948" stroke="#E2A92B" stroke-width="1.5"/><circle r="2.5" fill="#fff" opacity=".8"/></symbol>
   </defs>
 </svg>
 
@@ -592,6 +623,18 @@ body{background:radial-gradient(120% 80% at 50% 0%,#FFF8DD 0%,#EAF7FE 55%,#CFEBF
     <p class="foot rv" style="--d:1.6s">الجمعة ١٨ ديسمبر ٢٠٢٦ · قصر العلم، صحم</p>
   </section>
 
+  <!-- Special · roses (only for guests with a special phrase) -->
+  <section class="slide rose-sl" data-mood="6%,4%,-6%,-4%" data-special>
+    <div class="roses" id="roses"></div>
+    <div class="rcard rv" style="--d:1s">
+      <p class="rlab">شريحة خاصة لكِ</p>
+      <p class="guest" data-gn>ضيفنا الكريم</p>
+      <p class="rnum" data-gph></p>
+      <p class="rphr" data-gs></p>
+      <p class="rjoy">وجودكِ يسعدنا</p>
+    </div>
+  </section>
+
   <!-- 14 · Grand finale -->
   <section class="slide fin" data-mood="0,-6%,0,8%" data-fin>
     <div class="arch rv" style="--d:.1s">
@@ -647,13 +690,13 @@ body{background:radial-gradient(120% 80% at 50% 0%,#FFF8DD 0%,#EAF7FE 55%,#CFEBF
 
 <script>
 /* ===== قائمة المدعوين =====
-   كل سطر: "مفتاح الرقم":["الاسم","العبارة الخاصة"]. لا تُكتب الأرقام هنا، بل بصمتها فقط.
+   كل سطر: "مفتاح الرقم":["الاسم","العبارة الخاصة","عبارة الشريحة الخاصة (اختياري)"]. لا تُكتب الأرقام هنا، بل بصمتها فقط.
    لإضافة مدعوين: python3 guests.py الملف.xlsx ثم ألصق الأسطر فوق سطر GUESTS:END */
 const GUESTS={
 // GUESTS:START
 "24gf2strz7m":["أسماء خميس","يا بهجة الروح"],
 "1ml42psqbnp":["اسيا خميس","يا بهجة الروح"],
-"15g174w50fq":["شيخة خميس","يا سيدة الحسن والوقار"],
+"15g174w50fq":["شيخة خميس","يا سيدة الحسن والوقار","يا رمز الرقي والجمال"],
 "oqim22x1g1":["زمزم خميس","يا بركة المكان"],
 "236uytye46f":["موزة علي","يا بركة المكان"],
 "1zzfu6gzyrq":["حفصة خميس","يا بركة المكان"],
@@ -662,14 +705,23 @@ const GUESTS={
 "l9fkzm95vm":["فاطمة مصبح","يا بركة المكان"],
 "271x6ki9dau":["السيدة بسملة","يا بهجة الروح"],
 "1d1qhdqq5t4":["السيدة أمينة","يا بهجة الروح"],
-"2e07f8n3row":["رحيمة","يا بركة المكان"],
+"2e07f8n3row":["رحمه محمد","يا بركة المكان"],
 "1ja6y7gm3am":["السيدة عائشة","يا تاج الرأس ونبع الحنان"],
 "1tnl6hb4qz":["السيدة شمسة","يا أصل الطيب والخير"],
 "lbrid180t0":["جواهر مبارك","يا بركة المكان"],
 "1fgazw3uckn":["نور بدر","يا بركة المكان"],
-"15681tjmgae":["السيدة جنى","يا بهجة الروح"],
-"1qcvnn0mgwk":["سليمة","يا بركة المكان"],
+"1dbpdlpjgts":["السيدة جنى","يا بهجة الروح"],
 "z5h8x8i0zi":["آمنة علي","يا بركة المكان"],
+"1valfxa4goc":["ريم","يا بركة المكان"],
+"144vloji5lu":["سليمه علي","يا بركة المكان"],
+"2ew8ba80aom":["مريم خميس","يا بركة المكان"],
+"la9g97podg":["آمنه علي","يا بركة المكان"],
+"29qw1vhzvrg":["حليمه سعيد","يا بركة المكان"],
+"hos0ysqso4":["فاطمه سعيد","يا بركة المكان"],
+"gyevwjodj9":["ماريه","يا رمز اللطف والرقي","يا سيدة الورد"],
+"1exwvysbjxl":["عهود","يا بهجة الروح"],
+"1qd9t0wv55v":["السيدة زائدة","يا بهجة الروح"],
+"fz2uuspbac":["طيبة","يا بهجة الروح"],
 // GUESTS:END
 };
 {
@@ -805,11 +857,15 @@ function mood(s){const m=(s.dataset.mood||'0,0,0,0').split(',');['--sx','--sy','
 function sweep(){if(reduce)return;const e=document.createElement('span');e.className='sweep';stage.appendChild(e);setTimeout(()=>e.remove(),1500)}
 function ripple(x,y){['','s'].forEach(c=>{const r=document.createElement('span');r.className='ripple '+c;r.style.left=x+'px';r.style.top=y+'px';stage.appendChild(r);setTimeout(()=>r.remove(),1300)})}
 const locked=n=>n>GATE&&!ok;
+const SP=slides.findIndex(s=>s.hasAttribute('data-special'));let sp=false;
+const skip=n=>n===SP&&!sp;
 function chrome(){
   $('back').classList.toggle('show',cur>0);
   $('next').classList.toggle('show',cur<N-1&&!(cur===GATE&&!ok));
+  if(SP>=0)bars[SP].style.display=sp?'':'none';
 }
 function go(n,x,y){
+  if(skip(n))n+=n>cur?1:-1;
   if(busy||n<0||n>=N||n===cur)return;
   if(locked(n)){n=GATE;if(cur===GATE){const p=$('pad');p.classList.remove('bad');void p.offsetWidth;p.classList.add('bad');return}}
   busy=true;
@@ -819,7 +875,7 @@ function go(n,x,y){
   if(x!=null){ripple(x,y);burst(x,y,60,1.2)}else burst(W/2,H/2,45,1);
   sweep();
   tapSound(n);mood(next);cur=n;
-  setTimeout(()=>{next.classList.add('on');if(next.hasAttribute('data-fin')){confetti(120);[600,1500,2400].forEach((t,i)=>setTimeout(()=>{if(slides[cur]===next){burst(W*.1,H*(.3+Math.random()*.3),26,.9);burst(W*.9,H*(.3+Math.random()*.3),26,.9);if(i===2)confetti(60)}},t))}else if(!next.hasAttribute('data-gate'))confetti(22)},420);
+  setTimeout(()=>{next.classList.add('on');if(next.hasAttribute('data-fin')){confetti(120);[600,1500,2400].forEach((t,i)=>setTimeout(()=>{if(slides[cur]===next){burst(W*.1,H*(.3+Math.random()*.3),26,.9);burst(W*.9,H*(.3+Math.random()*.3),26,.9);if(i===2)confetti(60)}},t))}else if(!next.hasAttribute('data-gate'))confetti(next.hasAttribute('data-special')?90:22)},420);
   bars.forEach((b,i)=>b.classList.toggle('done',i<=n));
   chrome();
   setTimeout(()=>busy=false,950);
@@ -901,15 +957,33 @@ $('pf').addEventListener('submit',e=>{
   e.preventDefault();start();if(busy)return;
   const d=norm($('ph').value),box=$('pf');
   if(d.length!==8){$('err').textContent='الرقم يتكوّن من ٨ أرقام';box.classList.remove('bad');void box.offsetWidth;box.classList.add('bad');return}
-  const hit=GUESTS[cyrb53(SALT+d).toString(36)],name=hit&&hit[0],phrase=hit&&hit[1];
+  const hit=GUESTS[cyrb53(SALT+d).toString(36)],name=hit&&hit[0],phrase=hit&&hit[1],special=hit&&hit[2];
   $('ph').blur();
   if(!name){failSound();$('nope').classList.add('show');for(let i=0;i<5;i++)setTimeout(()=>burst(W*Math.random(),H*.3,10,.6),i*180);return}
   ok=true;document.querySelectorAll('[data-gn]').forEach(el=>el.textContent=name);document.querySelectorAll('[data-gp]').forEach(el=>el.textContent=phrase||'');
+  sp=!!special;document.querySelectorAll('[data-gs]').forEach(el=>el.textContent=special||'');document.querySelectorAll('[data-gph]').forEach(el=>el.textContent=d.replace(/(\d{4})(?=\d)/,'$1 '));
   okSound();const r=box.getBoundingClientRect(),s=stage.getBoundingClientRect();
   burst(r.left-s.left+r.width/2,r.top-s.top+r.height/2,40,1);
   setTimeout(openGate,250);
 });
 $('retry').addEventListener('click',e=>{e.stopPropagation();$('nope').classList.remove('show');digits='';showPh();tapSound(2)});
+
+
+/* ---------- roses: one drawn flower, repeated in many colours ---------- */
+{const box=$('roses');if(box){
+  const PAL=[['#E85D82','#FFC2D1'],['#C2456E','#F7A1B8'],['#FFFFFF','#FFE3EA'],['#F7C948','#FFF1B8'],['#74C5EC','#D6F0FC'],['#F49A6B','#FFD8C2'],['#B98BE0','#E9D9FA'],['#FF7A9C','#FFFFFF']];
+  const svg=(c,st)=>`<svg style="--c1:${c[0]};--c2:${c[1]};${st}" aria-hidden="true"><use href="#rose"/></svg>`;
+  const rnd=(a,b)=>a+Math.random()*(b-a);let h='',i=0;
+  /* thick border of blooms: top & bottom rows, side columns */
+  for(let k=0;k<9;k++){const x=k*12.5;h+=svg(PAL[i++%8],`left:${x}%;top:${rnd(2,9)}%;--s:${rnd(3.2,4.6)}em;--r:${rnd(0,72)|0}deg;--d:${(k*.07).toFixed(2)}s;--t:${rnd(3,5).toFixed(1)}s`);
+    h+=svg(PAL[i++%8],`left:${x+rnd(-4,4)}%;top:${rnd(91,98)}%;--s:${rnd(3.2,4.6)}em;--r:${rnd(0,72)|0}deg;--d:${(.3+k*.07).toFixed(2)}s;--t:${rnd(3,5).toFixed(1)}s`)}
+  for(let k=0;k<7;k++){const y=14+k*12;h+=svg(PAL[i++%8],`left:${rnd(1,9)}%;top:${y}%;--s:${rnd(2.6,3.8)}em;--r:${rnd(0,72)|0}deg;--d:${(.5+k*.08).toFixed(2)}s;--t:${rnd(3,5).toFixed(1)}s`);
+    h+=svg(PAL[i++%8],`left:${rnd(91,99)}%;top:${y+5}%;--s:${rnd(2.6,3.8)}em;--r:${rnd(0,72)|0}deg;--d:${(.6+k*.08).toFixed(2)}s;--t:${rnd(3,5).toFixed(1)}s`)}
+  /* small buds scattered between */
+  for(let k=0;k<14;k++)h+=svg(PAL[i++%8],`left:${rnd(10,90)}%;top:${[rnd(12,22),rnd(78,88)][k%2]}%;--s:${rnd(1.3,2.1)}em;--r:${rnd(0,72)|0}deg;--d:${(1+k*.06).toFixed(2)}s;--t:${rnd(2.5,4).toFixed(1)}s`);
+  /* falling blossoms */
+  if(!reduce)for(let k=0;k<12;k++)h+=`<svg class="fall" style="--c1:${PAL[k%8][0]};--c2:${PAL[k%8][1]};left:${rnd(5,92)}%;--s:${rnd(1,1.8)}em;--x:${rnd(-30,30)|0}px;--d:${rnd(0,9).toFixed(1)}s;--t:${rnd(7,12).toFixed(1)}s" aria-hidden="true"><use href="#rose"/></svg>`;
+  box.innerHTML=h}}
 
 /* ---------- countdown ---------- */
 const target=new Date('2026-12-18T21:00:00+04:00').getTime();
